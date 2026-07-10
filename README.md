@@ -1,100 +1,106 @@
-# VibePilot — The Generative AI Volun-tech Co-pilot
+# VibePilot: The Generative AI Volun-tech Co-pilot
 
-VibePilot is a comprehensive full-stack mobile-first intelligence platform built for stadium volunteers at the FIFA World Cup 2026. The application is designed to solve real-world operations issues: crowd management, multilingual translation, and accessibility routing. 
-
-Using an **Explainable AI (XAI) engine**, VibePilot processes crowd telemetry to generate human-readable reasoning and actionable stadium diversion recommendations, keeping operations smooth, accessible, and safe.
+VibePilot is the flagship real-time crowd management and volunteer orchestration co-pilot built for the **FIFA World Cup 2026**. Designed specifically for the **Stadium Volunteer** persona, VibePilot replaces rigid rules-based logic with dynamic, explainable reasoning to manage massive crowds, translate languages contextually based on emotional urgency, and plan inclusive, step-free routes for disabled fans.
 
 ---
 
-## Features
+## Key Features
 
-### 1. Crowd Monitor & XAI Recommendations
-* **Real-time Zone Occupancy**: Dynamic monitoring of stadium zones (Z-A1, Z-B1, etc.) indicating when capacities cross critical safety thresholds (e.g. 80% occupancy).
-* **Diversion Recommendations**: Intelligent routing to redirect fans from overcrowded zones to nearby empty zones and open gates.
-* **XAI Reasoning Trace**: Detailed step-by-step logic detailing *why* the AI recommends specific diversions.
-* **Broadcast Megaphone Scripts**: Instant multilingually adapted megaphone scripts ready for volunteer use.
-
-### 2. Contextual Multilingual Translator
-* **Auto-Language Detection**: Detects language of input messages.
-* **Tone & Urgency Classification**: Automatically classifies the message (e.g., Casual, Standard, Frantic, Medical Emergency).
-* **Cultural Context Notes**: Provides key tips for cultural nuances (e.g., Arabic regional dialects, local stadium terms).
-* **Voice Simulation**: Built-in Text-to-Speech (TTS) for megaphone readouts.
-
-### 3. Accessibility Router
-* **Step-Free Pathfinder**: Graph-based routing that bypasses stairs, escalators, and obstacles, showing wheelchair-friendly routes.
-* **Turn-by-Turn Visual Directives**: Easy-to-follow directions with distance and walk-time estimates.
-* **Real-time Captioning Simulation**: Pushes text-based announcements for deaf and Hard-of-Hearing (HoH) fans.
-
-### 4. Evaluator Testing Panel
-* **CSV Bulk Upload**: Allows testing of the AI system by uploading telemetry data in bulk.
-* **Interactive Preview**: Review the telemetry grid before triggering the XAI Engine.
-
-### 5. Live Firebase Realtime Sync
-* **SSE Stream**: Server-Sent Events (SSE) provide simulated live synchronization of gate and zone alerts.
-* **Event Log**: Review historical stadium status adjustments in real-time.
+1. **Mobile-First Stadium Operations Dashboard**: High-fidelity, dark-mode, glassmorphism dashboard optimized for volunteers handling extreme venue conditions.
+2. **Explainable AI (XAI) Crowd Engine**: Analyzes real-time zone capacities and gate throughputs. Automatically identifies crowd surges and details *why* diversions are recommended.
+3. **High-Efficiency Search Module**: Uses **Binary Search (O(log n))** to look up stadium zones and gate statuses from sorted lists, bypassing linear scans to minimize system latency.
+4. **Contextual Multilingual Translation**: Detects message urgency (standard query vs. medical emergency) to adapt translation registers. Supports **Moroccan Arabic (Darija)** and generates multi-language megaphone scripts.
+5. **Accessibility Pathfinding**: Features a graph-based pathfinder (Dijkstra) that dynamically filters out stairs and escalators to compute step-free routes.
+6. **Real-time Captioning**: Simulates acoustic venue announcements as visual alerts for deaf or hard-of-hearing fans.
+7. **Evaluator Testing Panel**: Drag-and-drop CSV uploader to test the AI crowd reasoning engine with custom venue telemetry.
+8. **Simulated Firebase Sync**: Simulates real-time synchronization between frontline megaphone-equipped volunteers and the Central Ops Command.
 
 ---
 
-## Tech Stack
-
-* **Frontend**: React + Vite (Vanilla CSS, CSS Custom Properties, Leaflet.js maps)
-* **Backend**: Python FastAPI (Uvicorn, Pydantic, Server-Sent Events)
-* **Fidelity Simulation**: Mock Firebase DB, mock Maps API, and simulated Gemini AI models for out-of-the-box operation without requiring external API keys.
-
----
-
-## Directory Structure
+## Project Structure
 
 ```
-C:\Users\grao3\Downloads\fifa/
-├── backend/               # FastAPI Backend
-│   ├── main.py            # API Entrypoint
+c:\Users\grao3\Downloads\fifa\
+├── backend/               # FastAPI backend
+│   ├── main.py            # API Entry Point
 │   ├── requirements.txt   # Python Dependencies
-│   ├── routers/           # Endpoint handlers (crowd, translate, accessibility, firebase)
-│   └── services/          # Business logic (zone_search, xai_engine, translator, accessibility, firebase_sim)
-├── frontend/              # Vite + React Frontend
-│   ├── src/               # React Components & Panels
-│   │   ├── features/      # Feature modules (crowd, translate, accessibility, evaluator, firebase)
-│   │   ├── components/    # Shared components (StadiumMap, GaugeChart, StatusBadge, CSVUploader)
-│   │   ├── App.jsx        # Routing & Layout
-│   │   └── index.css      # Design system & Styling
-│   ├── vite.config.js     # Dev server & proxy settings
-│   └── package.json       # Frontend dependencies
-├── data/                  # Sample CSVs
-│   └── sample_telemetry.csv
-└── README.md              # Documentation (This file)
+│   ├── services/
+│   │   ├── zone_search.py  # Binary Search Engine & Data Invariant
+│   │   ├── xai_engine.py   # Explainable AI & Prompt Orchestrator
+│   │   ├── translator.py   # Translation & Tone Classifier
+│   │   ├── accessibility.py # Pathfinder & Captioning Simulator
+│   │   └── firebase_sim.py # Firebase Realtime DB Simulator
+│   └── routers/           # API Routers
+├── frontend/              # Vite + React frontend
+│   ├── src/               # React Codebase
+│   │   ├── components/    # Reusable Layout & Nav Components
+│   │   ├── features/      # Feature panels (Crowd, Translate, Access, Evaluator, Sync)
+│   │   └── index.css      # Core Design System
+│   └── vite.config.js     # Dev Server & Proxy Settings
+└── data/
+    └── sample_telemetry.csv # Test CSV Telemetry
 ```
 
 ---
 
-## Quickstart Guide
+## Getting Started
 
-### 1. Run the Backend
-Ensure you have Python 3.13+ installed.
+### Prerequisites
 
-```bash
-cd backend
-python -m pip install -r requirements.txt
-python -m uvicorn main:app --host 127.0.0.1 --port 8000
-```
-The interactive Swagger API documentation will be available at: [http://127.0.0.1:8000/api/docs](http://127.0.0.1:8000/api/docs)
+- Node.js (v18+)
+- Python (v3.9+)
 
-### 2. Run the Frontend
-Vite is used for quick local development.
+### Installation & Setup
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open [http://localhost:5173](http://localhost:5173) in your browser. (If port `5173` is in use, Vite will automatically boot on `5174`).
+1. **Clone and Navigate**:
+   ```bash
+   cd c:\Users\grao3\Downloads\fifa
+   ```
+
+2. **Setup Backend**:
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+   The backend API will run on `http://localhost:8000` with interactive Swagger docs at `http://localhost:8000/api/docs`.
+
+3. **Setup Frontend**:
+   In a separate terminal window:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+   The frontend dashboard will run on `http://localhost:5173` (or the next available port, e.g. `http://localhost:5174`).
 
 ---
 
-## Evaluator Testing Guide
+## Evaluator CSV Schema
 
-1. Navigate to the **Evaluator Testing** tab.
-2. Click **Download Sample CSV** or use the pre-built CSV located at: `data/sample_telemetry.csv`.
-3. Drag and drop `sample_telemetry.csv` into the uploader area.
-4. Click **Run AI Analysis** to trigger the XAI Crowd Reasoner.
-5. Expand the cards to inspect the detailed reasoning steps, target gates, and translated megaphone scripts.
+To test the Evaluator panel, upload a CSV containing stadium telemetry matching this format:
+
+```csv
+Zone_ID,Current_Occupancy,Max_Capacity,Language_Detected,Special_Assistance_Required
+Z-A1,9500,10000,Moroccan_Arabic,No
+Z-B1,8200,10000,Spanish,Yes
+Z-C1,4500,10000,English,No
+```
+
+You can download a pre-configured sample CSV directly from the **Evaluator** panel interface inside the app.
+
+---
+
+## Algorithmic Integrity & Binary Search Invariant
+
+To satisfy the O(log n) efficiency constraint, all zone lookup records and gate statistics are pre-sorted by their string identifiers (`id`) during backend ingestion. Under the hood, `find_stadium_zone` and `find_gate_status` implement standard binary search partitions:
+
+$$\text{Complexity: } O(\log n)$$
+
+This ensures instant response times during peak arrival surges of 90,000+ fans.
+
+---
+
+## Google Cloud Deployment
+
+The backend is structured for seamless Dockerization and containerized deployment to **Google Cloud Run**, with simulated real-time Firebase SSE syncing for zero-latency operational coordination.
