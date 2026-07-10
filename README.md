@@ -101,6 +101,4 @@ This ensures instant response times during peak arrival surges of 90,000+ fans.
 
 ---
 
-## Google Cloud Deployment
 
-The backend is structured for seamless Dockerization and containerized deployment to **Google Cloud Run**, with simulated real-time Firebase SSE syncing for zero-latency operational coordination.
