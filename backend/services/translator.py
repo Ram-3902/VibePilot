@@ -223,11 +223,93 @@ def generate_announcement(text: str, context: str = "general", target_languages:
     }
 
 
+import urllib.request
+import urllib.parse
+import json
+
+def _translate_via_api(text: str, source_lang: str, target_lang: str) -> Optional[str]:
+    """Helper to query the free Google Translate API endpoint."""
+    # Map ar_MA (Darija) to ar (MSA) for the Google API
+    api_target = "ar" if target_lang == "ar_MA" else target_lang
+    api_source = "ar" if source_lang == "ar_MA" else source_lang
+    
+    try:
+        q = urllib.parse.quote(text)
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl={api_source}&tl={api_target}&dt=t&q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=3.0) as response:
+            data = json.loads(response.read().decode("utf-8"))
+            if data and data[0]:
+                translated_parts = [part[0] for part in data[0] if part[0]]
+                translated_text = "".join(translated_parts)
+                
+                # If target is Moroccan Darija, post-process MSA translation
+                if target_lang == "ar_MA" and api_target == "ar":
+                    translated_text = _convert_msa_to_darija(translated_text)
+                
+                return translated_text
+    except Exception:
+        # Fallback silently to offline translations on network error/timeout
+        pass
+    return None
+
+
+def _convert_msa_to_darija(msa_text: str) -> str:
+    """Simple rule-based substitution to morph MSA to Moroccan Arabic (Darija)."""
+    substitutions = {
+        "أين": "فين",
+        "ماذا": "شنو",
+        "كيف": "كيفاش",
+        "أريد": "بغيت",
+        "من فضلك": "عافاك",
+        "من فضلكم": "عافاكم",
+        "شكرا": "شكرا بزاف",
+        "الحمام": "التواليت",
+        "المرحاض": "التواليت",
+        "دورات المياه": "التواليت",
+        "الخروج": "الخروج",
+        "مخرج": "مخرج",
+        "أحتاج": "خصني",
+        "طبيب": "طبيب",
+        "أرجوكم": "عافاكم",
+        "هنا": "هنايا",
+        "هناك": "لهيه",
+        "الآن": "دابا",
+        "بسرعة": "دغيا",
+        "تكلم": "هضر",
+        "يتكلم": "يهضر",
+        "كثير": "بزاف",
+        "كثيرا": "بزاف",
+    }
+    words = msa_text.split()
+    converted_words = []
+    for word in words:
+        clean_word = word.strip("؟?!.،,")
+        matched = False
+        for k, v in substitutions.items():
+            if clean_word == k:
+                # Keep punctuation structure if present
+                prefix = word[:word.index(clean_word)] if clean_word in word else ""
+                suffix = word[word.index(clean_word)+len(clean_word):] if clean_word in word else ""
+                converted_words.append(f"{prefix}{v}{suffix}")
+                matched = True
+                break
+        if not matched:
+            converted_words.append(word)
+    return " ".join(converted_words)
+
+
 def _generate_contextual_translation(text: str, source: str, target: str, urgency: Dict) -> str:
     """
     Generates contextual translations with tone adaptation.
-    Simulates Gemini/Translation AI output.
+    Uses real-time Google Translate API with pre-defined database fallback.
     """
+    # 1. Try real-time Google Translate API first to ensure dynamic operation
+    api_translation = _translate_via_api(text, source, target)
+    if api_translation:
+        return api_translation
+
+    # 2. Database Fallback (if offline or API fails)
     tone = urgency.get("tone", "friendly_informational")
     text_lower = text.lower()
     
