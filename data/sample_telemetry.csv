@@ -1,0 +1,13 @@
+Zone_ID,Current_Occupancy,Max_Capacity,Language_Detected,Special_Assistance_Required
+Z-A1,8500,10000,English,No
+Z-A2,7200,10000,Spanish,No
+Z-B1,9200,10000,Arabic,Yes
+Z-B2,4100,10000,Portuguese,No
+Z-C1,8800,10000,Moroccan_Arabic,No
+Z-C2,3200,10000,French,Yes
+Z-D1,6500,10000,English,No
+Z-D2,9500,10000,Spanish,Yes
+Z-E1,2800,10000,Arabic,No
+Z-E2,7800,10000,Portuguese,No
+Z-F1,9100,10000,Moroccan_Arabic,Yes
+Z-F2,5500,10000,French,No
